@@ -14,3 +14,11 @@ cargo run --offline -- --watch
 CPU uses deltas from `/proc/stat` and treats I/O wait as idle. RAM uses MemTotal minus MemAvailable. The `ps` RSS column is in KiB. Root filesystem usage comes from `df`. NVIDIA metrics are optional and use `nvidia-smi`.
 
 GPU verisi yoksa diğer ölçümler devam eder. Kapsayıcı ortamında ölçümler, bağlı olan `/proc` görünümüne bağlıdır.
+
+## Testler / Tests
+
+Önce `cargo build --offline` çalıştır. / Build the debug binary first.
+
+```sh
+bash test-monitor.sh
+```
