@@ -1,2 +1,16 @@
-# linux-system-monitor
-A Rust terminal monitor for CPU, memory, disk, processes and optional NVIDIA metrics.
+# Linux System Monitor
+
+[MIT License](LICENSE) · Türkçe / English
+
+Linux üzerinde CPU kullanımını, RAM'i, kök diskini ve bellekte en çok yer kaplayan beş süreci terminalde gösterir. Rust ve Cargo gerekir. İlk örnek yaklaşık bir saniyede gelir.
+
+Run from a Linux terminal with Rust and Cargo. No external crates are required. Press Ctrl+C to stop the watch mode.
+
+```sh
+cargo run --offline
+cargo run --offline -- --watch
+```
+
+CPU uses deltas from `/proc/stat` and treats I/O wait as idle. RAM uses MemTotal minus MemAvailable. The `ps` RSS column is in KiB. Root filesystem usage comes from `df`. NVIDIA metrics are optional and use `nvidia-smi`.
+
+GPU verisi yoksa diğer ölçümler devam eder. Kapsayıcı ortamında ölçümler, bağlı olan `/proc` görünümüne bağlıdır.
