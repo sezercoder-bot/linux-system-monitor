@@ -32,3 +32,15 @@ cargo run --offline -- --json 5 > samples.jsonl
 Her saniye bir satır üretir. 1–3600 ölçüm seçilebilir. Sayaçlar sıfırlanırsa CPU değeri null olur.
 
 The JSON mode only reads CPU and memory counters and skips external tools. Memory is in KiB. A missing CPU delta produces null. Use cargo test --offline to exercise the parser and delta checks.
+
+## Yük dönemleri / Pressure windows
+
+~~~sh
+node pressure.mjs 85 < samples-demo.jsonl
+cargo run --offline -- --json 30 | node pressure.mjs 90
+node --test pressure.test.mjs
+~~~
+
+Node.js 20+ ile CPU ve RAM için eşik üstündeki en uzun dizinin başlangıcını, ortalamayı ve zirveyi bul. Örnekte üçüncü ölçümde iki örneklik bir CPU serisi başlar.
+
+The single-pass report uses one-based sample indices. A missing CPU delta breaks a streak and is excluded from the mean. RAM percentages use each row's own capacity. Counts are samples, independent of sampling cadence.
