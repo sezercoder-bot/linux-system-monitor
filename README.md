@@ -22,3 +22,13 @@ GPU verisi yoksa diğer ölçümler devam eder. Kapsayıcı ortamında ölçüml
 ```sh
 bash test-monitor.sh
 ```
+
+## JSONL kayıtları / JSONL samples
+
+~~~sh
+cargo run --offline -- --json 5 > samples.jsonl
+~~~
+
+Her saniye bir satır üretir. 1–3600 ölçüm seçilebilir. Sayaçlar sıfırlanırsa CPU değeri null olur.
+
+The JSON mode only reads CPU and memory counters and skips external tools. Memory is in KiB. A missing CPU delta produces null. Use cargo test --offline to exercise the parser and delta checks.
