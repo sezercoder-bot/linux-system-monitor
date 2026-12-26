@@ -26,7 +26,7 @@ jobs:
         run: cargo test --offline
 
       - name: Run Clippy
-        run: cargo clippy --all-targets
+        run: cargo clippy --all-targets -- -D warnings
 
       - name: Build debug binary
         run: cargo build --offline
