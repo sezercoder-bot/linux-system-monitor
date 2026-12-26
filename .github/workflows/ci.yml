@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Rust unit tests
+        run: cargo test --offline
+
+      - name: Run Clippy
+        run: cargo clippy --all-targets
+
+      - name: Build debug binary
+        run: cargo build --offline
+
+      - name: Run monitor integration test
+        run: bash test-monitor.sh
+
+      - name: Run Node pressure tests
+        run: node --test pressure.test.mjs
