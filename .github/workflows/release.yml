@@ -9,6 +9,36 @@ permissions:
   contents: write
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Rust unit tests
+        run: cargo test --offline
+
+      - name: Run Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Build debug binary
+        run: cargo build --offline
+
+      - name: Run monitor integration test
+        run: bash test-monitor.sh
+
+      - name: Run Node pressure tests
+        run: node --test pressure.test.mjs
+
   build:
     strategy:
       fail-fast: false
@@ -52,9 +82,11 @@ jobs:
           path: dist/*.tar.gz
 
   publish:
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Download release assets
         uses: actions/download-artifact@v4
         with:
@@ -68,4 +100,4 @@ jobs:
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" dist/* --title "${GITHUB_REF_NAME}" --generate-notes
+        run: gh release create "${GITHUB_REF_NAME}" dist/* --repo "${{ github.repository }}" --title "${GITHUB_REF_NAME}" --generate-notes
